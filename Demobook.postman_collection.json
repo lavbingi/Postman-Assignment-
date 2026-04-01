@@ -1,0 +1,150 @@
+{
+  "info": {
+    "_postman_id": "db1f5d50-e9c8-428d-bfcb-b6dbfaa3a1fe",
+    "name": "Demobook",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53661758",
+    "_collection_link": "https://go.postman.co/collection/53661758-db1f5d50-e9c8-428d-bfcb-b6dbfaa3a1fe?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get all posts",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is an array', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an('array');",
+              "  pm.expect(data.length).to.be.above(0);",
+              "});",
+              "",
+              "pm.test('First item has required fields', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data[0]).to.have.all.keys('userId', 'id', 'title', 'body');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get single post",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code is 200",
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Response time is under 400 ms",
+              "pm.test('Response time is less than 400ms', function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(400);",
+              "});",
+              "",
+              "// Test 3: Response body is not empty",
+              "pm.test('Response body is not empty', function () {",
+              "  pm.expect(pm.response.text()).to.not.be.empty;",
+              "});",
+              "",
+              "// Test 4: Response is valid JSON",
+              "pm.test('Response is JSON', function () {",
+              "  pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 5: JSON contains userId property equal to 1",
+              "pm.test('userId equals 1', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.userId).to.eql(1);",
+              "});",
+              "",
+              "// Test 6: JSON contains title property (non-empty string)",
+              "pm.test('Response has title field', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.expect(jsonData.title).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "// Test 7: Save post id to environment variable for chaining",
+              "pm.test('Save postId to environment', function () {",
+              "  const jsonData = pm.response.json();",
+              "  pm.environment.set('lastPostId', jsonData.id);",
+              "  pm.expect(jsonData.id).to.be.a('number');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
